@@ -1,0 +1,13 @@
+hosts:
+  - host: "172.16.3.2"
+    device_type: "cisco_xr"
+    username: "clab"
+    password: "clab@123"
+  - host": 172.16.3.3"
+    device_type: "cisco_xr"
+    username": "clab"
+    password: "clab@123"
+  - host: "172.16.3.4"
+    device_type": "juniper_junos"
+    username: "clab"
+    password: "clab123"
