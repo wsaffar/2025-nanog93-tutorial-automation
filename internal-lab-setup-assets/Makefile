@@ -10,7 +10,7 @@ clab-install:
 	dnf install containerlab -y --nogpgcheck
 
 gen: clean
-	/srv/clab/venv/bin/python gen-topo.py
+	python gen-topo.py
 
 deploy: gen
 	for name in workshop[0-9]*.clab.yml; do\
