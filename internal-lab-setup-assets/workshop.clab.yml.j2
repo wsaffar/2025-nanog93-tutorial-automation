@@ -42,8 +42,9 @@ topology:
         CX23_LAB_PASSWORD: Self-Nose-Reasonable-Dust-{{"%02d" % id}}
 
   links:
-    - endpoints: ["cisco1:Gi0-0-0-0", "cisco2:Gi0-0-0-0"]
-    - endpoints: ["cisco1:Gi0-0-0-1", "cisco3:Gi0-0-0-0"]
-    - endpoints: ["cisco2:Gi0-0-0-1", "cisco3:Gi0-0-0-1"]
+    - endpoints: ["cisco1:Gi0-0-0-0", "cisco3:Gi0-0-0-0"]
+    - endpoints: ["cisco1:Gi0-0-0-1", "cisco2:Gi0-0-0-1"]
+    - endpoints: ["cisco2:Gi0-0-0-0", "cisco3:Gi0-0-0-1"]
     - endpoints: ["ubuntu:eth1", "cisco1:Gi0-0-0-2"]
     - endpoints: ["ubuntu:eth2", "cisco2:Gi0-0-0-2"]
+    - endpoints: ["ubuntu:eth3", "cisco3:Gi0-0-0-2"]

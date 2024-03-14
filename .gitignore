@@ -1,3 +1,4 @@
 .DS_Store
+*.bak
 internal-lab-setup-assets/images/*
 !internal-lab-setup-assets/images/README.md
