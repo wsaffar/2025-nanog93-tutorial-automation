@@ -8,6 +8,7 @@ clab-install:
 	dnf update
 	dnf install docker-ce docker-ce-cli containerd.io -y
 	dnf install containerlab -y --nogpgcheck
+	containerlab version upgrade
 
 gen: clean
 	python gen-topo.py
@@ -15,13 +16,11 @@ gen: clean
 deploy: gen
 	for name in workshop[0-9]*.clab.yml; do\
 		containerlab deploy --reconfigure -t $${name};\
-		# sleep 20;\
 	done
 
 destroy:
 	for name in workshop[0-9]*.clab.yml; do\
 		containerlab destroy --cleanup -t $${name};\
-		# sleep 10;\
 	done
 	rm -rf $(wildcard clab-automation-workshop-[0-9]*)
 

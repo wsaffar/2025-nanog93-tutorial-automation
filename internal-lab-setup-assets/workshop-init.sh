@@ -5,10 +5,6 @@
 # to avoid one user from accidentally signing into another's container.
 echo "clab:$LONI_LAB_PASSWORD" | chpasswd
 
-# Give users root of their own unix containers because we're nice
-echo "clab ALL=(ALL) NOPASSWD: ALL" > /etc/sudoers.d/clab
-chmod 0440 /etc/sudoers.d/clab
-
 # Enable highlighting in vim
 echo "syntax on" > /home/clab/.vimrc
 
