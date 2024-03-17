@@ -17,7 +17,6 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 # Install Poetry to save our friends some time and confusion
 RUN curl -sSL https://install.python-poetry.org | python3 -
-RUN poetry self update
 
 # Create user account "lab" for workshop participant
 RUN adduser --gecos "" clab && usermod -aG sudo clab
