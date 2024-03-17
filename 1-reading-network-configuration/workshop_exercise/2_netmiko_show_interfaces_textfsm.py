@@ -2,13 +2,12 @@
 # pip install --user netmiko
 import json
 from netmiko import Netmiko
-from pprint import pprint
 
 username = "fill me in!"
 password = "fill me in!"
 device_type = "fill me in!"
 hosts = ["x.x.x.x", "y.y.y.y"]
-command_to_run = "show int brief"
+command_to_run = "show lldp neighbors"
 
 for host in hosts:
     # Create a variable that represents an SSH connection to our router.

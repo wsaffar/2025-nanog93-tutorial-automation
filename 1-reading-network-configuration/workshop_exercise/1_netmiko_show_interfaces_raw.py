@@ -4,8 +4,8 @@ from netmiko import Netmiko
 username = "fill me in!"
 password = "fill me in!"
 device_type = "fill me in!"
-hosts = ["x.x.x.x", "y.y.y.y"]
-command_to_run = "show int brief"
+hosts = ["x.x.x.x", "y.y.y.y", "z.z.z.z"]
+command_to_run = "show lldp neighbors"
 
 for host in hosts:
     # Create a variable that represents an SSH connection to our router.
