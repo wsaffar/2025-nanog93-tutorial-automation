@@ -1,4 +1,6 @@
 .DS_Store
 *.bak
-internal-lab-setup-assets/images/*
+internal-lab-setup-assets/workshop[0-9]*.yml
+internal-lab-setup-assets/clab-automation-workshop-*
+internal-lab-setup-assets/images/xrd
 !internal-lab-setup-assets/images/README.md
