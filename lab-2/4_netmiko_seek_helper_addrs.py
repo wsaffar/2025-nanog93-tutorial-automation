@@ -19,7 +19,7 @@ for host in hosts:
     raw_config = connection.send_command("show run")
 
     # Turn this giant singular string of output into a list of lines.
-    parser = CiscoConfParse(raw_config.split("\n"))
+    parser = CiscoConfParse(config=raw_config)
 
     for intf in parser.find_objects("^interface .*"):
         # Get the interface name.
@@ -35,7 +35,7 @@ for host in hosts:
             # Only configure our new IP helper on the interface if the old one existed.
             continue
         else:
-            print(f"Found old IP helper!:\n{intf}")
+            print(f"Found old IP helper!: {intf.text}")
 
         # Variable `helper_address_line` is a list of all matching lines.
         # We know Cisco won't have duplicate lines, so we can always assume it is the first
@@ -52,8 +52,8 @@ for host in hosts:
             "commit"
         ]
         # Let's observe:
-        print(f"Before:\n{connection.send_command(f'show run {intf_name}')}\n")
+        print(f"Before:{connection.send_command(f'show run {intf_name}')}\n")
         connection.send_config_set(commands)
-        print(f"After:\n{connection.send_command(f'show run {intf_name}')}")
+        print(f"After:{connection.send_command(f'show run {intf_name}')}")
 
 print("Done!")
