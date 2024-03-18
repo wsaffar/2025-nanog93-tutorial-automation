@@ -18,8 +18,8 @@ for host in hosts:
     # Get the output for "show run". This will be raw and unformatted.
     raw_config = connection.send_command("show run")
 
-    # Turn this giant singular string of output into a list of lines.
-    parser = CiscoConfParse(config=raw_config)
+    # Turn this giant singular string of output into a list of lines and give it to CiscoConfParse.
+    parser = CiscoConfParse(config=raw_config.split("\n"), ignore_blank_lines=False)
 
     for intf in parser.find_objects("^interface .*"):
         # Get the interface name.

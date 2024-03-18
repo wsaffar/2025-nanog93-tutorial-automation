@@ -60,5 +60,6 @@ for host in hosts:
             f"description -> {neighbor_name}, {neighbor_interface}"
         ]
 
+        print(f"Before:{connection.send_command(f'show run int {my_interface}')}")
         connection.send_config_set(configuration)
-        print(connection.send_command(f"show run int {my_interface}"))
+        print(f"After:{connection.send_command(f'show run int {my_interface}')}")
