@@ -3,11 +3,11 @@
 import json
 from netmiko import Netmiko
 
-username = "fill me in!"
-password = "fill me in!"
-device_type = "fill me in!"
-hosts = ["x.x.x.x", "y.y.y.y"]
-command_to_run = "show lldp neighbors"
+username = "fill me in!"  # TODO
+password = "fill me in!"  # TODO
+device_type = "fill me in!"  # TODO
+hosts = ["x.x.x.x", "y.y.y.y", "z.z.z.z"]  # TODO
+command_to_run = "show lldp neighbors detail"  # TODO
 
 for host in hosts:
     # Create a variable that represents an SSH connection to our router.
@@ -25,6 +25,6 @@ for host in hosts:
     print(textfsm_output)
     print("\n")  # Add extra space between our outputs for each host
 
-    print(f"### This is the TextFSM output from {host}, but JSON-formatted: ###")
+    print(f"### This is the TextFSM output from {host}, but JSON-formatted to be prettier: ###")
     print(json.dumps(textfsm_output, indent=4))  # indent for readability
     print("\n")  # Add extra space between our outputs for each host

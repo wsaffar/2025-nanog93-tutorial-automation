@@ -1,11 +1,11 @@
 # pip install --user netmiko
 from netmiko import Netmiko
 
-username = "clab"
-password = "clab@123"
-device_type = "cisco_xr"
-hosts = ["172.16.30.2", "172.16.30.3"]
-command_to_run = "show int brief"
+username = "fill me in!"  # TODO
+password = "fill me in!"  # TODO
+device_type = "fill me in!"  # TODO
+hosts = ["x.x.x.x", "y.y.y.y", "z.z.z.z"]  # TODO
+command_to_run = "show lldp neighbors detail"  # TODO
 
 for host in hosts:
     # Create a variable that represents an SSH connection to our router.

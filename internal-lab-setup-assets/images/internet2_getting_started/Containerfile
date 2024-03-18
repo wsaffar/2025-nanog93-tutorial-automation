@@ -10,13 +10,11 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     net-tools \
     iputils-ping \
     traceroute \
+    curl \
     git \
     pip \
     make \
     vim nano emacs
-
-# Install Poetry to save our friends some time and confusion
-RUN curl -sSL https://install.python-poetry.org | python3 -
 
 # Create user account "lab" for workshop participant
 RUN adduser --gecos "" clab && usermod -aG sudo clab

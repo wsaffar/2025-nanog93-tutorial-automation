@@ -8,9 +8,6 @@ echo "clab:$LONI_LAB_PASSWORD" | chpasswd
 # Enable highlighting in vim
 echo "syntax on" > /home/clab/.vimrc
 
-# Add poetry to PATH so it's a little easier
-export PATH="$HOME/.local/bin:$PATH"
-
 # Required in some environments, like ours, to make clab happy
 /sbin/sysctl -w net.ipv6.conf.all.disable_ipv6=1 2>/dev/null
 /sbin/sysctl -w net.ipv6.conf.default.disable_ipv6=1 2>/dev/null
