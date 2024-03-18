@@ -5,12 +5,12 @@ from netmiko import Netmiko
 
 username = "clab"
 password = "clab@123"
-device_type = "ios_xr"
+device_type = "cisco_xr"
 hosts = ["172.16.x.2", "172.16.x.3", "172.16.x.4"]  # TODO
 command_to_run = "show lldp neighbors detail"  # TODO
 
 for host in hosts:
-    # Create a variable that represents an SSH connection to our router.
+    ### Here's the old stuff! ###
     connection = Netmiko(
         username=username,
         password=password,
@@ -21,6 +21,7 @@ for host in hosts:
     # Send a command to the router, and get back the output "dictionaried" by textfsm.
     textfsm_output = connection.send_command(command_to_run, use_textfsm=True)
 
+    ### Here's the new stuff! ###
     # We know that textfsm_output looks something like this for a host:
     # [
     #     {
@@ -56,9 +57,8 @@ for host in hosts:
 
         configuration = [
             f"int {my_interface}",
-            f"description ->{neighbor_name}, {neighbor_interface}"
+            f"description -> {neighbor_name}, {neighbor_interface}"
         ]
 
-        output = connection.send_config_set(configuration)
-        print(output)
+        connection.send_config_set(configuration)
         print(connection.send_command(f"show run int {my_interface}"))

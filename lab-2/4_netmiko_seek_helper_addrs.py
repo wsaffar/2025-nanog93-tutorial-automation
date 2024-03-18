@@ -4,7 +4,7 @@ from ciscoconfparse import CiscoConfParse
 
 username = "clab"
 password = "clab@123"
-device_type = "ios_xr"
+device_type = "cisco_xr"
 hosts = ["172.16.x.2", "172.16.x.3", "172.16.x.4"]  # TODO
 target_ip_helper = "fill me in!"
 
@@ -21,6 +21,12 @@ for host in hosts:
     parser = CiscoConfParse(raw_config.split("\n"))
 
     for intf in parser.find_objects("^interface .*"):
+        # Get the interface name.
+        intf_name = intf.text
+
+        # Give us nice messages
+        print(f"Inspecting {intf_name} on {host}...")
+
         # Retrieve the helper address, if it exists.
         helper_address_line = intf.re_search_children("^ ipv4 helper-address")
         if not helper_address_line:
@@ -28,21 +34,21 @@ for host in hosts:
             # Don't configure a new IP helper on interfaces that don't have one.
             continue
 
-        # Get the interface name.
-        intf_name = intf.text
-
         # Get the last "word" in the line, which is the helper IP address.
-        ip = helper_address_line.split()[-1]
+        ip = helper_address_line[-1]
 
         if ip != target_ip_helper:
+            print(f"Found old IP helper!:\n{intf}")
             commands = [
                 intf_name,
                 f"no ipv4 helper-address {ip}",
-                f"ipv4 helper-address {target_ip_helper}"
+                f"ipv4 helper-address {target_ip_helper}",
+                "commit"
             ]
             # Let's observe:
-            print(f"Running on {host}: {commands}")
-            output = connection.send_config_set(commands)
-            print(output)
+            print(f"Running: {commands}")
+            connection.send_config_set(commands)
+            new_interface_config = connection.send_command(f"show run int {intf_name}")
+            print(f"Post-configuration:\n{new_interface_config}")
 
 print("Done!")

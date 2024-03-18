@@ -9,6 +9,7 @@ packages = [{include = "2024_lonisummit_workshop_automation"}]
 [tool.poetry.dependencies]
 python = "^3.9"
 netmiko = "^4.3.0"
+ciscoconfparse = "^1.9.41"
 
 [tool.poetry.group.dev.dependencies]
 black = "^24.2.0"
