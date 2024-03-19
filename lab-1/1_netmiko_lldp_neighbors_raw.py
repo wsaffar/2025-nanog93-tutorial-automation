@@ -24,3 +24,5 @@ for host in hosts:
         f"### This is the raw output from {host}, without any parsing: ###\n",
         raw_output + "\n",
     )
+
+    connection.disconnect()

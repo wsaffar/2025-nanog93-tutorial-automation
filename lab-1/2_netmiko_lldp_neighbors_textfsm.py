@@ -28,3 +28,5 @@ for host in hosts:
     print(f"### This is the TextFSM output from {host}, but JSON-formatted to be prettier: ###")
     print(json.dumps(textfsm_output, indent=4))  # indent for readability
     print("\n")  # Add extra space between our outputs for each host
+
+    connection.disconnect()

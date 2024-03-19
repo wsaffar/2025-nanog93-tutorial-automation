@@ -56,4 +56,6 @@ for host in hosts:
         connection.send_config_set(commands)
         print(f"After:{connection.send_command(f'show run {intf_name}')}")
 
+    connection.disconnect()
+
 print("Done!")

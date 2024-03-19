@@ -57,9 +57,12 @@ for host in hosts:
 
         configuration = [
             f"int {my_interface}",
-            f"description -> {neighbor_name}, {neighbor_interface}"
+            f"description -> {neighbor_name}, {neighbor_interface}",
+            "commit"
         ]
 
         print(f"Before:{connection.send_command(f'show run int {my_interface}')}")
         connection.send_config_set(configuration)
         print(f"After:{connection.send_command(f'show run int {my_interface}')}")
+
+    connection.disconnect()
