@@ -1,5 +1,4 @@
 # Get Started With Network Automation!
-### LONI Annual Summit, March 2024
 
 This git repository includes all code and assets to be used as part of the workshop.
 
