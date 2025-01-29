@@ -14,16 +14,18 @@ But... if you happen to have the Cisco XRd image from CCO, here are some notes.
 
 2. Move it into the `images/` folder in this repository on your lab VM.
 
-3. Load it into docker and tag it locally with `docker load -i xrd-control-plane-container-x64.dockerv1.tgz`
+3. You may need to extract the image with something like `tar -xvzf xrd-control-plane-container-x86.7.11.1.tgz`
 
-4. Note the image name in the output, probably something like "xrd-control-plane:7.11.1"
+4. load it into docker and tag it locally with `docker load -i xrd-control-plane-container-x64.dockerv1.tgz`
+
+5. Note the image name in the output, probably something like "xrd-control-plane:7.11.1"
   ```
   $ sudo docker load -i xrd-control-plane-container-x64.dockerv1.tgz
   826e1dd2a198: Loading layer [==================================================>]   1.32GB/1.32GB
   Loaded image: ios-xr/xrd-control-plane:7.11.1
   ```
 
-5. Update the workshop.clab.yml.j2 Jinja template at the top of this repository to use the image wherever you please. For instance, like so:
+6. Update the workshop.clab.yml.j2 Jinja template at the top of this repository to use the image wherever you please. For instance, like so:
   ```
   topology:
     kinds:
@@ -31,4 +33,4 @@ But... if you happen to have the Cisco XRd image from CCO, here are some notes.
         image: ios-xr/xrd-control-plane:7.11.1
   ```
 
-6. You are ready to generate and load your lab!
+7. You are ready to generate and load your lab!

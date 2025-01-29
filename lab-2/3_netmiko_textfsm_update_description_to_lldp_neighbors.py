@@ -7,7 +7,7 @@ username = "clab"
 password = "clab@123"
 device_type = "cisco_xr"
 hosts = ["172.16.x.2", "172.16.x.3", "172.16.x.4"]  # TODO
-command_to_run = "show lldp neighbors detail"  # TODO
+command_to_run = "show lldp neighbors detail"
 
 for host in hosts:
     ### Here's the old stuff! ###
@@ -58,7 +58,7 @@ for host in hosts:
         configuration = [
             f"int {my_interface}",
             f"description -> {neighbor_name}, {neighbor_interface}",
-            "commit"
+            "commit",
         ]
 
         print(f"Before:{connection.send_command(f'show run int {my_interface}')}")

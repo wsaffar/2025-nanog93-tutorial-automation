@@ -5,7 +5,7 @@ username = "fill me in!"  # TODO
 password = "fill me in!"  # TODO
 device_type = "fill me in!"  # TODO
 hosts = ["x.x.x.x", "y.y.y.y", "z.z.z.z"]  # TODO
-command_to_run = "show lldp neighbors detail"  # TODO
+command_to_run = "show lldp neighbors detail"
 
 for host in hosts:
     # Create a variable that represents an SSH connection to our router.
