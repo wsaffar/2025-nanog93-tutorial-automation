@@ -1,10 +1,10 @@
 [tool.poetry]
-name = "2024-lonisummit-workshop-automation"
+name = "getting-started-workshop"
 version = "0.1.0"
 description = ""
 authors = ["Shannon Byrnes <sbyrnes@internet2.edu>"]
 readme = "README.md"
-packages = [{include = "2024_lonisummit_workshop_automation"}]
+packages = [{include = "getting-started-workshop"}]
 
 [tool.poetry.dependencies]
 python = "^3.9"

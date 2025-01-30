@@ -27,7 +27,7 @@ RUN export PATH=$PATH:/sbin:/usr/sbin
 # Set the user's password via environment variable. Passwords must be set
 # to allow login.
 # Note: These variable was pre-defined by the lab orchestrator
-ENV LONI_LAB_PASSWORD=
+ENV LAB_PASSWORD=
 
 # Create an RSA key, required for SSH server.
 RUN ssh-keygen -A
