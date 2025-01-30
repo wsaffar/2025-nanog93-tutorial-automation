@@ -39,7 +39,7 @@ topology:
       image: internet2/getting_started
       {{- shared_node_settings(x) }}
       env:
-        LONI_LAB_PASSWORD: Self-Nose-Reasonable-Dust-{{"%02d" % id}}
+        LAB_PASSWORD: Ninja-{{"%02d" % id}}-Turtles
 
   links:
     - endpoints: ["cisco1:Gi0-0-0-0", "cisco3:Gi0-0-0-0"]
