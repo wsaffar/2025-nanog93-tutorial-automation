@@ -14,6 +14,8 @@ topology:
   kinds:
     cisco_xrd:
       image: ios-xr/xrd-control-plane:7.11.1
+      env:
+        CLAB_MGMT_VRF: management
 
   nodes:
     {%- set x = 2 %}
