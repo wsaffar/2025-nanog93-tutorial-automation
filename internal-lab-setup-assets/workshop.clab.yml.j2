@@ -3,8 +3,7 @@
       mgmt-ipv4: 172.16.{{id}}.{{x}}
       ports:
         - 2{{"%02d" % id}}{{x}}:22
-      env:
-        CLAB_MGMT_VRF: management
+      mgmt_vrf: management
 {%- endmacro -%}
 name: automation-workshop-{{"%02d" % id}}
 
