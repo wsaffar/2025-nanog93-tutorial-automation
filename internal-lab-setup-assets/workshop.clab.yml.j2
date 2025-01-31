@@ -3,7 +3,6 @@
       mgmt-ipv4: 172.16.{{id}}.{{x}}
       ports:
         - 2{{"%02d" % id}}{{x}}:22
-      mgmt_vrf: management
 {%- endmacro -%}
 name: automation-workshop-{{"%02d" % id}}
 
