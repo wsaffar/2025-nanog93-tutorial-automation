@@ -1,3 +1,7 @@
+# .phony: gen
+
+FILES=$(wildcard workshop[0-9]*.clab.yml)
+
 clab-install:
 	dnf config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo
 	dnf config-manager --add-repo https://yum.fury.io/netdevops/
@@ -38,11 +42,11 @@ inspect-all:
 
 docker-stop-all:
 	# This allows the destruction of all running docker containers, regardless of if clab topology file exists
-	docker stop $(docker ps -a -q)
+	docker stop $$(docker ps -a -q)
 
 docker-remove-all:
 	# This allows the removal of all running docker containers, regardless of if clab topology file exists
-	docker rm $(docker ps -a -q)
+	docker rm $$(docker ps -a -q)
 
 container:
 	docker build -t internet2/getting_started -f Containerfile .

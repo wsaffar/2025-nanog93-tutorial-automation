@@ -41,7 +41,7 @@ topology:
       image: internet2/getting_started
       {{- shared_node_settings(x) }}
       env:
-        LAB_PASSWORD: Ninja-{{"%02d" % id}}-Turtle
+        LAB_PASSWORD: Ninja-Turtle-{{"%02d" % id}}
 
   links:
     - endpoints: ["cisco1:Gi0-0-0-0", "cisco3:Gi0-0-0-0"]
