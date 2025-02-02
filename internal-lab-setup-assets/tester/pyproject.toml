@@ -1,0 +1,17 @@
+[tool.poetry]
+name = "lab-tester"
+version = "0.1.0"
+description = ""
+authors = ["Shannon Byrnes <sbyrnes@internet2.edu>"]
+package-mode = false
+
+[tool.poetry.dependencies]
+python = "^3.9"
+netmiko = "^4.3.0"
+
+[tool.poetry.group.dev.dependencies]
+black = "^24.2.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
