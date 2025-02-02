@@ -63,4 +63,8 @@ for ip in lab_ips:
     print(f"Testing basic description configuration change for lab {ip}...")
     test_configure_description(connection)
 
+print(f"{len(success)} Succeeded")
+print(f"{len(failure)} failed")
+if failure:
+    print(line for line in failure)
 print("Complete!")
