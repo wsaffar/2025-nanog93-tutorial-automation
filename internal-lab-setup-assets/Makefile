@@ -58,8 +58,7 @@ poetry:
 	fi
 
 test: poetry
-	XRD_LAB_IPS=$$(containerlab inspect --all | grep "cisco" | rev | cut -d ' ' -f8 | rev | sort -V); \
-	echo "$${XRD_LAB_IPS}"; \
+	XRD_LAB_IPS=$$(containerlab inspect --all | grep "cisco" | tr -d " \t\r" | rev | cut -d '│' -f2 | rev | sort -V); \
 	if [ -z "$${XRD_LAB_IPS}" ]; then echo "No labs found." && exit 0; fi; \
 	cd tester; \
 	echo "Installing dependencies..." && ~/.local/bin/poetry install --no-root; \

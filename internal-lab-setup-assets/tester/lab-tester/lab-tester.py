@@ -16,18 +16,22 @@ TEST_DESCRIPTION = "Management Interface"
 
 def test_show_version(connection):
     output = connection.send_command("show version")
-    assert "Cisco IOS XR Software" in output
+    assert (
+        "Cisco IOS XR Software" in output
+    ), f"Show version does not have expected string 'Cisco IOS XR Software'. Output: {output}"
 
 
 def test_configure_description(connection):
     # Note: If any description existed before, it will be blanked out
     connection.send_config_set(TEST_INTERFACE, f"description {TEST_DESCRIPTION}")
     new_desc = connection.send_command(CMD_SHOW_DESCRIPTION)
-    assert new_desc == f"description {TEST_DESCRIPTION}"
+    assert (
+        new_desc == f"description {TEST_DESCRIPTION}"
+    ), f"'{new_desc}' on router does not match 'description {TEST_DESCRIPTION}'!"
     connection.send_config_set(TEST_INTERFACE, "no description")  # revert
 
 
-lab_ips = XRD_LAB_IPS.split(" ")
+lab_ips = XRD_LAB_IPS.split()
 print(lab_ips)
 
 for ip in lab_ips:
