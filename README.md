@@ -4,7 +4,7 @@ This git repository includes all code and assets to be used as part of the works
 
 In addition, please see the following link to view the slides. Following along with the slides is highly encouraged.
 
-[Google Slides](GetStartedWithNetworkAutomation_slides.pdf)
+[Slidedeck](GetStartedWithNetworkAutomation_slides.pdf)
 
 ### Workshop Abstract
 
