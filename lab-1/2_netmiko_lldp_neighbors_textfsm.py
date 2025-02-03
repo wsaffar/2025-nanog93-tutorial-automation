@@ -6,7 +6,7 @@ from netmiko import Netmiko
 username = "fill me in!"  # TODO
 password = "fill me in!"  # TODO
 device_type = "fill me in!"  # TODO
-hosts = ["x.x.x.x", "y.y.y.y", "z.z.z.z"]  # TODO
+hosts = ["172.16.x.2", "172.16.x.3", "172.16.x.4"]  # TODO
 command_to_run = "show lldp neighbors detail"
 
 for host in hosts:
